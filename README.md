@@ -1,18 +1,24 @@
 # LoopOS
 
-## New: Loop harness (CLI)
+LoopOS is an operating-system-inspired control layer for iterative AI agents. It models priority scheduling, aging, safe-boundary preemption, resource budgets, and checkpoint recovery.
 
-`harness/` exposes three command forms: `loopos <syscall>`, `loopos check_status`, and `loopos show results`. Execute checked file/command actions, inspect their status, and explicitly retrieve saved output. Internal model training tools retain supervised agent loops with scheduling, rlimits, Landlock, and recovery. See [the harness guide](harness/README.md), [Azure training setup](infra/azure/README.md), and [AWS VM setup](infra/aws/README.md).
+[**Open the Crisis Lab browser demo**](https://advayv.github.io/LoopOS/) · [Crisis Lab guide](CRISIS_LAB.md) · [Linux CLI harness](harness/README.md)
 
-## Crisis Lab
+## Try Crisis Lab
 
-The website now opens **Crisis Lab**, a fictional campus-festival control room with real resource checks and optional Codex planning through ChatGPT sign-in (no API key). Read [the Crisis Lab guide](CRISIS_LAB.md) for the walkthrough, integration setup, and OS concepts. The original simulation backend remains available.
+1. Click **One step** to prepare the background supply plan.
+2. Add **Power failure** and **Rain approaching**, then click **Start simulation**.
+3. Open the **Decision timeline** to see which incident the scheduler selected and why work waited for resources.
 
-LoopOS is an operating-system-inspired control layer for iterative AI agents. It treats each agent loop as a schedulable process and demonstrates priority scheduling, aging, safe-boundary preemption, convergence detection, livelock protection, resource budgets, and checkpoint recovery.
+The browser demo is deterministic and runs without sign-in. Run the local app to try the invalid-plan watchdog, persist the event history in SQLite, or optionally use a signed-in local Codex CLI for planning. The [Crisis Lab guide](CRISIS_LAB.md) covers both modes.
 
-The first prototype is deterministic: it requires no model API key and produces the same observable scheduling behavior on every reset.
+## Linux CLI harness
 
-## Demo scenarios
+The [harness](harness/README.md) is a separate CLI that runs checked file and command actions, reports their status, and retrieves saved output. The [Azure](infra/azure/README.md) and [AWS](infra/aws/README.md) guides cover the training environment and VM setup.
+
+## Original simulator scenarios
+
+The original deterministic simulator remains available through the API below.
 
 1. **Research Abstract Optimizer** improves over several iterations and terminates when its score converges.
 2. **Repeated Draft Detector** enters a repeated-output livelock and is stopped by the watchdog, restoring its best checkpoint.
@@ -20,7 +26,7 @@ The first prototype is deterministic: it requires no model API key and produces 
 
 ## Run locally
 
-Prerequisites: Python 3.11+ and Node.js 20+.
+Prerequisites are Python 3.11+ and Node.js 22.12+ on the 22.x line or a newer supported LTS release. GitHub Actions uses Node.js 22.
 
 ### Backend
 
@@ -40,11 +46,11 @@ In another terminal:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open [the local dashboard](http://localhost:5173/LoopOS/).
 
 ## Test and build
 
@@ -53,6 +59,8 @@ cd backend
 python -m pytest
 
 cd ..\frontend
+npm ci
+npm test
 npm run build
 ```
 
